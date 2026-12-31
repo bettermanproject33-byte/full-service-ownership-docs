@@ -1,0 +1,204 @@
+PagerDuty Full-Service Ownership — Development and Deployment
+
+This repository provides the source code for PagerDuty’s service ownership documentation website. You can fork it and adapt it into an internal operations, security and incident-response documentation portal for The Better Man Project and your OpenAI EKM infrastructure.
+
+1. Repository resources
+
+Resource	URL
+Documentation website	ownership.pagerduty.com
+GitHub repository	full-service-ownership-docs
+Fork repository	Create a fork
+MkDocs theme	mkdocs-theme-pagerduty
+AI documentation index	llms.txt
+License	Apache 2.0
+
+2. Local installation
+
+Clone the documentation repository:
+
+git clone https://github.com/PagerDuty/full-service-ownership-docs.git
+cd full-service-ownership-docs
+
+Create an isolated Python environment:
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install mkdocs pymdown-extensions pygments
+
+Install the PagerDuty theme:
+
+git clone https://github.com/pagerduty/mkdocs-theme-pagerduty.git
+pip install ./mkdocs-theme-pagerduty
+
+Start the documentation server:
+
+mkdocs serve
+
+Open http://127.0.0.1:8000⁠￼ on the computer running the server.
+
+3. Docker installation — Apple Silicon
+
+For an ARM-based Mac, the supplied documentation recommends a native ARM64 Docker build.
+
+docker build \
+  --platform linux/arm64/v8 \
+  --load \
+  -t mkdocs .
+
+Start the container:
+
+docker run --rm \
+  -v "$(pwd):/docs" \
+  -p 127.0.0.1:8000:8000 \
+  mkdocs
+
+4. Proposed internal documentation structure
+
+I would adapt the repository into the following structure for your development projects.
+
+betterman-operations/
+
+docs/
+
+index.md
+
+service-catalog.md
+
+architecture.md
+
+security/
+
+enterprise-key-management.md
+
+mutual-tls.md
+
+workload-identity.md
+
+zero-data-retention.md
+
+certificate-management.md
+
+integrations/
+
+openai.md
+
+apple-device-management.md
+
+supabase.md
+
+terraform.md
+
+firecrawl.md
+
+github.md
+
+pagerduty.md
+
+discord.md
+
+runbooks/
+
+api-outage.md
+
+key-rotation-failure.md
+
+credential-compromise.md
+
+database-recovery.md
+
+certificate-expiration.md
+
+operations/
+
+escalation-policies.md
+
+incident-response.md
+
+service-availability.md
+
+disaster-recovery.md
+
+mkdocs.yml
+
+Dockerfile
+
+LICENSE
+
+README.md
+
+5. Deployment options
+
+Platform	Recommended use
+GitHub Pages	Public developer documentation
+Netlify	Automated static website deployments
+AWS S3 + CloudFront	Cloud-hosted documentation
+Docker	Private development environment
+Cloudflare Pages	Static documentation hosting
+Authenticated internal hosting	Confidential operational runbooks
+
+Generate the production website:
+
+mkdocs build --clean
+
+The generated files will be placed in the site/ directory.
+
+For AWS S3, a safer starting point than the original public-read deployment example is:
+
+aws s3 sync ./site/ "s3://${DOCS_BUCKET}" \
+  --exclude "*.py*"
+
+This avoids explicitly making objects public and avoids automatically deleting existing destination files.
+
+6. Recommended deployment architecture
+
+GitHub private repository
+
+Source documentation and version control
+
+GitHub Actions
+
+Automated build and validation
+
+MkDocs
+
+Static website generation
+
+Authenticated hosting
+
+Restricted documentation access
+
+PagerDuty
+
+Deployment failure and availability alerts
+
+7. Development checklist
+
+Implementation progress
+
+0/11
+
+Fork PagerDuty documentation repository
+
+Create private operations repository
+
+Preserve Apache 2.0 license and copyright notices
+
+Configure MkDocs and Docker
+
+Create service ownership inventory
+
+Document OpenAI EKM security controls
+
+Create incident response runbooks
+
+Configure automated GitHub builds
+
+Enable authenticated documentation hosting
+
+Integrate PagerDuty operational alerts
+
+Test deployment and access controls
+
+My recommendation: Keep the public application documentation separate from your private security and operational documentation. Never publish API credentials, encryption keys, confidential infrastructure configurations or personal data in a static documentation website.
+
+Implementation status: I adapted the installation commands and proposed a repository structure based on your supplied README and project objectives. The repository has not been forked, the commands have not been executed, and no infrastructure has been deployed. Dependency compatibility remains untested.
